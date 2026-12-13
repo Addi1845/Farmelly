@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Keyboard, Mic, MicOff, Send, ShieldCheck, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { wsApiUrl } from '../lib/api';
 import { startWindFilteredRecording, unlockMobileAudio, type WindFilteredRecorder } from '../lib/audio';
 import type { AppConfig, SessionState } from '../types';
 import CropGrowthStrip from './CropGrowthStrip';
@@ -88,10 +89,9 @@ export default function VoiceDeck({
 
     // Connect live Streaming STT WebSocket to Prisma v3.0 (/ws/stt)
     try {
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${proto}//${window.location.host}/ws/stt?language_code=${encodeURIComponent(
-        session.selected_language,
-      )}`;
+      const wsUrl = wsApiUrl(
+        `/ws/stt?language_code=${encodeURIComponent(session.selected_language)}`,
+      );
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
       ws.onmessage = (event) => {
