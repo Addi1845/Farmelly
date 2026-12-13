@@ -1,0 +1,556 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Garden (by request)
+ * nav: top bar with segmented switcher · signature: moss voice diary stage with crop growth ribbon and ruled 6-detail crop health card · states: loading, empty, error, full
+ * axes: light/roman-serif/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · replaced nested bordered cards with flat moss and paper-2 wells, unified container width, and enforced 65ch prose measure */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+body {
+  font-variant-numeric: oldstyle-nums;
+  color: var(--color-ink-2);
+}
+
+.num,
+table {
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.prose-copy {
+  max-width: 65ch;
+}
+
+.prose-prompt {
+  max-width: 52ch;
+}
+
+.shell-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.shell-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 68px;
+  padding-block: var(--space-sm);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.wordmark__tag {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+/* Garden pills and hairline controls (border meets 3:1 via --color-muted) */
+.gkey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding-inline: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .gkey:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: var(--color-ink);
+  }
+}
+
+.gkey:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gkey:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.gkey:disabled,
+.gkey[aria-disabled="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-ink-2);
+  border-color: var(--color-rule);
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gkey[aria-busy="true"] {
+  cursor: progress;
+}
+
+.gkey--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  min-height: 52px;
+  padding-inline: var(--space-xl);
+}
+
+@media (hover: hover) {
+  .gkey--primary:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
+    border-color: var(--color-ink);
+  }
+}
+
+.gkey--primary[data-recording="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-accent-ink);
+}
+
+.gkey--confirm {
+  background: var(--color-paper);
+  border: 2px solid var(--color-accent);
+  color: var(--color-ink);
+  min-height: 48px;
+}
+
+@media (hover: hover) {
+  .gkey--confirm:hover:not(:disabled) {
+    background: var(--tint-moss);
+    border-color: var(--color-ink);
+  }
+}
+
+.gkey--field {
+  min-height: 48px;
+  padding-inline: var(--space-lg);
+  font-size: var(--text-md);
+}
+
+.gkey--sm {
+  min-height: 44px;
+  padding-inline: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+/* Garden clean inputs & selects (4px card radius, 1px muted border, 48px tall) */
+.g-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.g-field label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.g-field select,
+.g-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .g-field select:hover,
+  .g-field input:hover {
+    background: var(--color-paper-2);
+  }
+}
+
+.g-field select:focus-visible,
+.g-field input:focus-visible {
+  outline-color: var(--color-focus);
+  border-color: var(--color-ink);
+}
+
+.g-field input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Flat borderless moss well (Garden Surfaces spec: no nested bordered cards) */
+.voice-stage {
+  border-radius: var(--radius-card);
+  background: var(--tint-moss);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 40rem) {
+  .voice-stage {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+}
+
+/* Passive crop growth stage ribbon */
+.growth-strip-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  padding-bottom: var(--space-md);
+}
+
+.growth-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+@media (max-width: 40rem) {
+  .growth-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.growth-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-card);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.growth-step[data-active="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Live voice waveform bars (pure transform scaleY) */
+.wave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: 22px;
+}
+
+.wave-bar {
+  width: 3px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  transform-origin: center;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.exchange-well {
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.officer-desk-well {
+  border-radius: var(--radius-card);
+  background: var(--tint-moss);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (max-width: 60rem) {
+  .officer-desk-well {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+  }
+}
+
+/* Ruled farmer 6-detail diary well (no outer bordered card) */
+.diary-sheet {
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.diary-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.diary-progress-track {
+  height: 6px;
+  width: 100%;
+  background: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.diary-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+@media (max-width: 40rem) {
+  .diary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.diary-cell {
+  min-width: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.diary-cell:nth-child(even) {
+  border-right: 0;
+}
+
+@media (max-width: 40rem) {
+  .diary-cell {
+    border-right: 0;
+  }
+}
+
+.diary-cell--captured {
+  background: var(--tint-moss);
+}
+
+.diary-cell--patched {
+  background: var(--tint-clay);
+}
+
+.diary-sheet__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* Status chips */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 28px;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.status-chip--leaf {
+  background: var(--color-accent-2);
+  color: var(--color-ink);
+}
+
+.status-chip--clay {
+  background: var(--tint-clay);
+  color: var(--color-ink);
+}
+
+.status-chip--urgent {
+  background: var(--color-error);
+  color: var(--color-accent-ink);
+}
+
+.status-chip--neutral {
+  background: var(--color-paper-3);
+  color: var(--color-ink-2);
+}
+
+/* Urgent farm alert banner */
+.escalation-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-error);
+  background: color-mix(in oklab, var(--color-error) 8%, var(--color-paper));
+  color: var(--color-ink);
+}
+
+.escalation-banner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Officer Queue horizontal-rule table (craft.md § 9: no outer border or card) */
+.ledger-sheet {
+  width: 100%;
+  overflow-x: auto;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger-table th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  white-space: nowrap;
+}
+
+.ledger-table td {
+  padding: var(--space-md);
+  vertical-align: top;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.ledger-table tr.is-urgent {
+  background: color-mix(in oklab, var(--color-error) 6%, var(--color-paper));
+}
+
+@media (max-width: 60rem) {
+  .ledger-table thead {
+    display: none;
+  }
+
+  .ledger-table,
+  .ledger-table tbody,
+  .ledger-table tr,
+  .ledger-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ledger-table tr {
+    padding: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  }
+
+  .ledger-table td {
+    padding: var(--space-xs) 0;
+    border-bottom: 0;
+  }
+
+  .ledger-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-muted);
+    margin-bottom: var(--space-3xs);
+  }
+}
+
+.helper-line {
+  min-height: 1lh;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.helper-line--error {
+  color: var(--color-error);
+}
+
+@layer components {
+  .skeleton-line {
+    height: 18px;
+    border-radius: var(--radius-card);
+    background: var(--color-paper-3);
+  }
+}
+
+@media (max-width: 40rem) {
+  .rubber-segment-responsive {
+    max-width: 100%;
+  }
+
+  .rubber-segment-responsive button,
+  .rubber-segment-responsive span {
+    padding-inline: var(--space-sm);
+    font-size: var(--text-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gkey,
+  .g-field select,
+  .g-field input,
+  .growth-step,
+  .wave-bar,
+  .diary-progress-fill,
+  .diary-cell {
+    transition: none;
+  }
+}

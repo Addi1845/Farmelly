@@ -1,0 +1,62 @@
+[
+  {
+    "farmer_id": "SYNTH-OD-001",
+    "label": "Cuttack Paddy Plot (3.5 acres)",
+    "block": "Salipur",
+    "district": "Cuttack",
+    "parcel_area_acres": 3.5,
+    "primary_crop": "Paddy (Kharif)",
+    "soil_type": "Alluvial clay-loam",
+    "irrigation": "Canal-fed",
+    "survey_seed": 104,
+    "preferred_language": "hi-IN"
+  },
+  {
+    "farmer_id": "SYNTH-OD-002",
+    "label": "Puri Coastal Farm (2.0 acres)",
+    "block": "Pipili",
+    "district": "Puri",
+    "parcel_area_acres": 2.0,
+    "primary_crop": "Paddy (Swarna)",
+    "soil_type": "Coastal sandy-loam",
+    "irrigation": "Rainfed + lift",
+    "survey_seed": 219,
+    "preferred_language": "en-IN"
+  },
+  {
+    "farmer_id": "SYNTH-OD-003",
+    "label": "Balasore Green Plot (5.0 acres)",
+    "block": "Jaleswar",
+    "district": "Balasore",
+    "parcel_area_acres": 5.0,
+    "primary_crop": "Paddy & Vegetables",
+    "soil_type": "Silty loam",
+    "irrigation": "Borewell",
+    "survey_seed": 337,
+    "preferred_language": "bn-IN"
+  },
+  {
+    "farmer_id": "SYNTH-OD-004",
+    "label": "Sambalpur Upland (4.2 acres)",
+    "block": "Attabira",
+    "district": "Sambalpur",
+    "parcel_area_acres": 4.2,
+    "primary_crop": "Paddy (Irrigated)",
+    "soil_type": "Red-yellow loam",
+    "irrigation": "Hirakud distributary",
+    "survey_seed": 452,
+    "preferred_language": "hi-IN"
+  },
+  {
+    "farmer_id": "SYNTH-OD-005",
+    "label": "Kendrapara Delta Plot (1.8 acres)",
+    "block": "Pattamundai",
+    "district": "Kendrapara",
+    "parcel_area_acres": 1.8,
+    "primary_crop": "Moong & Paddy",
+    "soil_type": "Deltaic loam",
+    "irrigation": "Creek lift",
+    "survey_seed": 568,
+    "preferred_language": "indic-auto"
+  }
+]

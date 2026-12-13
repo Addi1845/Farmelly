@@ -1,0 +1,144 @@
+[
+  {
+    "report_id": "REP-DEMO-001",
+    "session_id": "SES-DEMO-001",
+    "farmer_id": "SYNTH-OD-001",
+    "farmer_profile": {
+      "farmer_id": "SYNTH-OD-001",
+      "label": "Cuttack Paddy Plot (3.5 acres)",
+      "block": "Salipur",
+      "district": "Cuttack",
+      "parcel_area_acres": 3.5,
+      "primary_crop": "Paddy (Kharif)",
+      "soil_type": "Alluvial clay-loam",
+      "irrigation": "Canal-fed",
+      "survey_seed": 104,
+      "preferred_language": "hi-IN"
+    },
+    "detected_language": "hi-IN",
+    "report": {
+      "crop": "Paddy (धान)",
+      "sowing_date": "10 July",
+      "growth_stage": "Tillering",
+      "symptom": "Whole-plot leaf yellowing (पूरा खेत पीला पड़ रहा है)",
+      "area_affected": "3.5 acres",
+      "since_when": "5 days"
+    },
+    "escalation": {
+      "required": true,
+      "layer1_match": true,
+      "layer2_match": true,
+      "matched_rules": [
+        {
+          "rule_id": "ESC-01",
+          "title": "Whole-plot yellowing / widespread chlorosis",
+          "citation_title": "ICAR–CRRI Cuttack (Odisha) Agro-Advisory Service",
+          "citation_url": "https://icar-crri.in/wp-content/uploads/2025/10/AAS_Nov_2025_I_English.pdf",
+          "matched_terms": [
+            "poora khet peela",
+            "whole-plot yellowing"
+          ]
+        }
+      ],
+      "reason": "ESC-01: Whole-plot yellowing / widespread chlorosis",
+      "early_warning_issued": true
+    },
+    "urgent_badge": "URGENT_ESCALATION",
+    "transcript_history": [
+      "Mere dhaan ke poore khet mein patte peele pad rahe hain, 3.5 acre mein, 5 din se.",
+      "Ropai 10 July ko hui thi, abhi tillering stage hai."
+    ],
+    "created_at": "2026-12-13T09:20:22.772224+00:00"
+  },
+  {
+    "report_id": "REP-DEMO-002",
+    "session_id": "SES-DEMO-002",
+    "farmer_id": "SYNTH-OD-003",
+    "farmer_profile": {
+      "farmer_id": "SYNTH-OD-003",
+      "label": "Balasore Green Plot (5.0 acres)",
+      "block": "Jaleswar",
+      "district": "Balasore",
+      "parcel_area_acres": 5.0,
+      "primary_crop": "Paddy & Vegetables",
+      "soil_type": "Silty loam",
+      "irrigation": "Borewell",
+      "survey_seed": 337,
+      "preferred_language": "bn-IN"
+    },
+    "detected_language": "bn-IN",
+    "report": {
+      "crop": "Paddy (Swarna)",
+      "sowing_date": "22 June",
+      "growth_stage": "Panicle initiation",
+      "symptom": "Heavy brown planthopper swarm and stem base drying",
+      "area_affected": "4 acres",
+      "since_when": "3 days"
+    },
+    "escalation": {
+      "required": true,
+      "layer1_match": true,
+      "layer2_match": true,
+      "matched_rules": [
+        {
+          "rule_id": "ESC-03",
+          "title": "Pest swarm / heavy rapid infestation",
+          "citation_title": "ICAR–NRIIPM ICT-Based Pest Surveillance & Advisory System",
+          "citation_url": "https://nriipm.res.in/NCIPMPDFs/successstories/ICTBasedPestSurveillance.pdf",
+          "matched_terms": [
+            "brown planthopper",
+            "swarm"
+          ]
+        }
+      ],
+      "reason": "ESC-03: Pest swarm / heavy rapid infestation",
+      "early_warning_issued": true
+    },
+    "urgent_badge": "URGENT_ESCALATION",
+    "transcript_history": [
+      "Balasore plot e brown planthopper poka jhund bhorche, 4 acre dhaan kharab hocche 3 din dhore.",
+      "Sowing June 22, panicle stage."
+    ],
+    "created_at": "2026-12-13T09:20:22.772224+00:00"
+  },
+  {
+    "report_id": "REP-DEMO-003",
+    "session_id": "SES-DEMO-003",
+    "farmer_id": "SYNTH-OD-002",
+    "farmer_profile": {
+      "farmer_id": "SYNTH-OD-002",
+      "label": "Puri Coastal Farm (2.0 acres)",
+      "block": "Pipili",
+      "district": "Puri",
+      "parcel_area_acres": 2.0,
+      "primary_crop": "Paddy (Swarna)",
+      "soil_type": "Coastal sandy-loam",
+      "irrigation": "Rainfed + lift",
+      "survey_seed": 219,
+      "preferred_language": "en-IN"
+    },
+    "detected_language": "en-IN",
+    "report": {
+      "crop": "Paddy (Swarna)",
+      "sowing_date": "18 July",
+      "growth_stage": "Vegetative",
+      "symptom": "Scattered light brown spots on lower leaves near bund",
+      "area_affected": "0.5 acre",
+      "since_when": "6 days"
+    },
+    "escalation": {
+      "required": false,
+      "layer1_match": false,
+      "layer2_match": false,
+      "matched_rules": [],
+      "reason": "",
+      "early_warning_issued": false
+    },
+    "urgent_badge": null,
+    "transcript_history": [
+      "In my Puri paddy plot, half an acre near the bund has mild brown spots on lower leaves for six days.",
+      "Sown 18 July, vegetative stage."
+    ],
+    "created_at": "2026-12-13T09:20:22.772224+00:00"
+  }
+]
