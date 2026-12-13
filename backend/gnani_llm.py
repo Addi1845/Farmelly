@@ -121,6 +121,8 @@ async def _call_evon_extractor(
         "put ONLY the corrected field(s) into `field_corrections` and set `confirm_intent` to false. NEVER overwrite untouched fields.\n"
         "- Set `confirm_intent` to true ONLY if status is AWAITING_CONFIRMATION and the farmer explicitly confirms "
         "(e.g. 'haan sahi hai', 'yes', 'theek hai', 'confirm', 'ok') without requesting any edits.\n"
+        "- Extract EVERY mentioned field on the very first turn. Example: 'Mere dhaan ke khet mein do acre mein patte peele pad rahe hain, teen hafte se' -> "
+        "field_updates: {\"crop\": \"धान (Paddy)\", \"symptom\": \"पत्ते पीले पड़ रहे हैं\", \"area_affected\": \"2 acres\", \"since_when\": \"3 weeks\"}.\n"
         "- Keep `reply_text` short, warm, and natural for spoken voice playback (1-3 crisp sentences, no markdown, no bullets).\n\n"
         "Return strict JSON with this exact schema:\n"
         "{\n"
